@@ -12,3 +12,13 @@ fn main() {
 
     println!("{}", result);
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_main_executes_successfully() {
+        main();
+    }
+}
