@@ -1,0 +1,33 @@
+
+name: Rust Code Coverage
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  coverage:
+    name: Measure Code Coverage
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install Tarpaulin
+        run: cargo install --locked cargo-tarpaulin
+
+      - name: Generate coverage report
+        run: cargo tarpaulin --out Html
+
+      - name: Upload HTML coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: rust-coverage-report
+          path: tarpaulin-report.html
+          if-no-files-found: warn
